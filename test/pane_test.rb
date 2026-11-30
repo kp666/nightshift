@@ -80,7 +80,7 @@ class PaneTest < Minitest::Test
 
   def test_catalog_pi_adapters_have_a_pane_mode_that_quits_by_itself
     catalog = YAML.load_file(Nightshift::CATALOG, aliases: true)["adapters"]
-    %w[pi-local pi-openrouter].each do |name|
+    %w[pi-local pi-inkling pi-openrouter].each do |name|
       spec = catalog.fetch(name)
 
       refute_includes spec["pane_cmd"], "-p", name

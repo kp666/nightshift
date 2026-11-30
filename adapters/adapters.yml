@@ -53,6 +53,34 @@ adapters:
       <<: *pi_guard_env
       PI_OFFLINE: "1"
 
+  # ------------------------------------------------------------ local Inkling-2-Mini via pi (pi LoRA)
+  # harness-hub/Inkling-2-Mini-pi-adapted on llama-server. The adapter was trained at reasoning
+  # effort `high`, so --thinking stays "high" (never "off"). pi needs a models.json provider
+  # `llama-cpp-inkling` (api openai-completions, reasoning: true) at the server's /v1 URL. Point
+  # the project's server.health_url and server.start_cmd at that server, not the Qwen one.
+  pi-inkling:
+    cmd: [pi, -p, --no-session, --offline,
+          --model, llama-cpp-inkling/inkling-pi, --thinking, high,
+          --tools, "read,bash,edit,write",
+          --no-extensions, -e, "{home}/adapters/pi/unattended-guard.ts",
+          --no-skills, --no-prompt-templates, --no-mcp, --no-approve,
+          "@{prompt_file}", "{message}"]
+    prompt_via: file
+    pane_cmd: [pi, --offline, --session-dir, "{run_dir}/session",
+               --model, llama-cpp-inkling/inkling-pi, --thinking, high,
+               --tools, "read,bash,edit,write",
+               --no-extensions, -e, "{home}/adapters/pi/unattended-guard.ts",
+               --no-skills, --no-prompt-templates, --no-mcp, --no-approve,
+               "@{prompt_file}", "{message}"]
+    pane_env: *pi_pane_env
+    interactive_cmd: [pi, --model, llama-cpp-inkling/inkling-pi, --thinking, high, "@{prompt_file}"]
+    requires_server: true
+    network: local
+    timeout_min: 75
+    env:
+      <<: *pi_guard_env
+      PI_OFFLINE: "1"
+
   # ------------------------------------------------------------ same, inside Docker (no internet; see README)
   # One-time: build the pi-sandbox image, create the internal network `pi-net` and the `llm-gw`
   # socat forwarder, and create <state>/pi-agent/models.json with baseUrl http://llm-gw:8080/v1.

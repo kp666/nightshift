@@ -187,7 +187,7 @@ It needs `tmux` on PATH (on Windows: `winget install marlocarlo.psmux`).
 - Do not type in the agent's pane: you would be talking to the agent mid-attempt.
 - pi saves each attempt's session in `<run_dir>/session/`. The pane prints the command that
   reopens it (`pi --session-dir ... --session ...`), so you can look through it or continue it later.
-- Only adapters with a `pane_cmd` run on screen (`pi-local` and `pi-openrouter` in the catalog);
+- Only adapters with a `pane_cmd` run on screen (`pi-local`, `pi-inkling` and `pi-openrouter` in the catalog);
   others run headless as usual, even in tmux mode (see section 6).
 
 ### Starting a project from scratch
@@ -396,6 +396,7 @@ Catalog:
 | Adapter | Use |
 |---|---|
 | `pi-local` | Default worker |
+| `pi-inkling` | Worker on a local Inkling-2-Mini with the pi LoRA, reasoning effort `high` (needs a `llama-cpp-inkling` provider in pi's `models.json`, and `server.*` pointed at its llama-server) |
 | `pi-local-docker` | Same worker with no internet (see below) |
 | `pi-openrouter` | A cloud model through pi |
 | `claude-code` | Planner or escalation |
